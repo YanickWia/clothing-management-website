@@ -1,0 +1,21 @@
+This file is just something I'm writing for myself (Josh) to wrap my head around how we are changing the umple classes to fit
+what we need.
+
+What to keep:
+- Have a basic constructor
+-Have basic setters and getters
+
+What to change:
+- Do not manage relationships between classes with Java code, use JPA annotations for that.
+
+
+Account.java -- DONE by Hamza, but we haven't tested yet.
+Address.java
+CartItem.java
+vdsam fds,a/mf dsEmployee.java  -- DONE by Hamza, but we haven't tested yet.
+LoyaltyAccount.java
+Manager.java (should be very easy) -- CHANGED by Josh. I basically copied what Hamza did for Employee.java because for now there are no differences.
+Order.java -- DONE  by Hamza, but we haven't tested yet. 
+OrderItem.java -- DONE by Josh
+Product.java
+ShoppingCart.java

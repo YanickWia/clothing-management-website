@@ -1,0 +1,108 @@
+class Account {
+  abstract;
+  Integer id;
+  String email;
+  String password;
+  String name;
+}
+
+class Manager {
+  isA Account;
+}
+
+class Employee {
+    isA Account;
+}
+
+class Customer{
+    isA Account;
+  1 -> 1 Address address;
+  1 -> 1 ShoppingCart cart;
+  1 -> 0..1 LoyaltyAccount loyaltyAccount;
+  1 -- * Order orders;
+}
+
+// ==========================
+// Customer-related classes
+// ==========================
+
+class Address {
+  String street;
+  String city;
+  String postalCode;
+  String country;
+}
+
+class LoyaltyAccount {
+  Integer id;
+  Integer points;
+}
+
+class ShoppingCart {
+  Integer id;
+  1 -- * CartItem cartItems;
+}
+
+class CartItem {
+  Integer quantity;
+  * -> 1  Product product;
+}
+
+// ==========================
+// Product & Ordering
+// ==========================
+
+class Product {
+  Integer id;
+  String name;
+  String description;
+  Double price;
+  Integer availableQuantity;
+  String size;
+  String color;
+  String category;
+}
+
+enum OrderStatus {
+  PENDING,
+  PREPARED,
+  DELIVERED,
+  CANCELLED
+}
+
+
+class Order {
+  Integer id;
+  Date orderDate;
+  Date deliveryDate;
+  OrderStatus status;
+  1 -- 1..* OrderItem orderItems;
+}
+
+class OrderItem {
+  Integer quantity;
+  Double priceAtPurchase;
+  * -> 1 Product product;
+}
+
+// ==========================
+// Associations
+// ==========================
+
+
+// Customer relationships
+// Customer "1" -- "1" Address address;
+// Customer "1" -- "0..1" LoyaltyAccount loyaltyAccount;
+// Customer "1" -- "1" ShoppingCart shoppingCart;
+// Customer "1" -- "*" Order orders;
+
+// // Shopping cart relationships
+// ShoppingCart "1" -- "*" CartItem cartItems;
+// CartItem "*" -- "1" Product product;
+
+// // Order relationships
+// Order "1" -- "*" OrderItem orderItems;
+// OrderItem "*" -- "1" Product product;
+
+// // Order delivery address
+// Order "1" -- "1" Address deliveryAddress;
